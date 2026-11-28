@@ -34,8 +34,8 @@ Thumbs.db
 .vite/
 
 # Uploadani fajlovi (čuvaju se lokalno, ne u gitu)
-public/uploads/*
-!public/uploads/.gitkeep
+frontend/public/uploads/*
+!frontend/public/uploads/.gitkeep
 
 # Osobna dokumentacija
 *.docx
