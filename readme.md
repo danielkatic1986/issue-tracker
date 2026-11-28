@@ -4,13 +4,32 @@ BugTracker je web aplikacija namijenjena upravljanju greškama/problemima (bugov
 
 Cilj aplikacije je poboljšati organizaciju rada unutar tima, povećati transparentnost razvoja te olakšati komunikaciju između članova tima.
 
-Aplikacija je razvijena kao projekt za kolegij **Programsko inženjerstvo** te je samostalno izrađena.
+Aplikacija je izvorno samostalno razvijena kao projekt za kolegij **Programsko inženjerstvo**, a njezin se razvoj nastavlja na kolegiju **Web aplikacije**.
 
 [Fakultet informatike u Puli](https://fipu.unipu.hr)
+
+[Web aplikacije](http://ntankovic.unipu.hr/wa)
 
 [Programsko inženjerstvo](http://ntankovic.unipu.hr/pi)
 
 Mentor: [doc. dr. sc. Nikola Tanković](https://ntankovic.unipu.hr)
+
+## Nastavak razvoja - Web aplikacije (2026./2027.)
+
+Projekt se nastavlja razvijati u sklopu kolegija **Web aplikacije**. 
+Glavne promjene u odnosu na izvornu verziju:
+
+- izrada vlastitog backenda u **Node.js / Express.js** okruženju
+- prelazak s Firebasea na **MongoDB** bazu podataka
+- vlastita autentifikacija i autorizacija (**JWT**, **bcrypt**, uloge korisnika)
+- komunikacija klijenta i poslužitelja putem **REST API-ja**
+- nove funkcionalnosti: statistike projekata, povijest aktivnosti, privitci na vlastitom poslužitelju i Kanban ploča
+
+### Struktura repozitorija
+
+- `frontend/` - Vue.js klijentska aplikacija
+- `backend/` - Express.js poslužitelj i REST API
+- `docs/` - dijagrami i dokumentacija
 
 ## Funkcionalnosti
 
