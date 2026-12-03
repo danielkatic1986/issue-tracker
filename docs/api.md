@@ -14,6 +14,7 @@ Bazni URL: `http://localhost:3000/api`
 
 - [Autentifikacija](#autentifikacija)
 - [Korisnici](#korisnici)
+- [Projekti](#projekti)
 - [Problemi](#problemi)
 
 ## Autentifikacija
@@ -225,6 +226,121 @@ Mijenja uloge ili status korisnika (aktivan / deaktiviran).
 - `401` korisnik nije prijavljen
 - `403` korisnik nije administrator
 - `404` korisnik ne postoji
+
+## Projekti
+
+### GET /api/projekti
+
+Vraća sve projekte.
+
+**Pristup:** prijavljeni
+
+**Odgovor `200 OK`:** niz s projektima
+
+```json
+[
+  {
+    "id": "664a...",
+    "naziv": "Web trgovina",
+    "opis": "Izrada web trgovine za klijenta",
+    "status": "aktivan",
+    "datumKreiranja": "2026-12-03T10:00:00.000Z",
+    "datumZavrsetka": "2027-02-15T00:00:00.000Z"
+  }
+]
+```
+
+**Greške:**
+
+- `401` korisnik nije prijavljen
+
+### GET /api/projekti/:projektId
+
+Vraća jedan projekt.
+
+**Pristup:** prijavljeni
+
+**Odgovor `200 OK`:** jedan projekt
+
+```json
+{
+  "id": "664a...",
+  "naziv": "Web trgovina",
+  "opis": "Izrada web trgovine za klijenta",
+  "status": "aktivan",
+  "datumKreiranja": "2026-12-03T10:00:00.000Z",
+  "datumZavrsetka": "2027-02-15T00:00:00.000Z"
+}
+```
+
+**Greške:**
+
+- `401` korisnik nije prijavljen
+- `404` projekt ne postoji
+
+### POST /api/projekti
+
+Stvara novi projekt. `status` nije obavezan, zadana vrijednost je `aktivan`.
+`datumKreiranja` postavlja server.
+
+Mogući statusi: `aktivan`, `završen`, `pauziran`, `otkazan`.
+
+**Pristup:** administrator
+
+**Tijelo zahtjeva:**
+
+```json
+{
+  "naziv": "Web trgovina",
+  "opis": "Izrada web trgovine za klijenta",
+  "datumZavrsetka": "2027-02-15T00:00:00.000Z"
+}
+```
+
+**Odgovor `201 Created`:** novi projekt, isti oblik kao kod
+`GET /api/projekti/:projektId`.
+
+**Greške:**
+
+- `400` nedostaje naziv ili status ne postoji
+- `401` korisnik nije prijavljen
+- `403` korisnik nije administrator
+
+### PATCH /api/projekti/:projektId
+
+Mijenja podatke projekta. Šalju se samo polja koja se mijenjaju.
+
+**Pristup:** administrator
+
+**Tijelo zahtjeva:**
+
+```json
+{ "status": "završen" }
+```
+
+**Odgovor `200 OK`:** ažurirani projekt, isti oblik kao kod
+`GET /api/projekti/:projektId`.
+
+**Greške:**
+
+- `400` status ne postoji
+- `401` korisnik nije prijavljen
+- `403` korisnik nije administrator
+- `404` projekt ne postoji
+
+### DELETE /api/projekti/:projektId
+
+Briše projekt zajedno sa svim njegovim problemima i komentarima.
+
+**Pristup:** administrator
+
+**Odgovor `204 No Content`:** bez tijela
+
+**Greške:**
+
+- `401` korisnik nije prijavljen
+- `403` korisnik nije administrator
+- `404` projekt ne postoji
 
 ## Problemi
 
