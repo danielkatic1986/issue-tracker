@@ -18,23 +18,14 @@ Bazni URL: `http://localhost:3000/api`
 
 ## Autentifikacija
 
-### GET /api/auth/inicijalizacija
-
-Provjerava postoji li ijedan korisnik u sustavu. Ako ne postoji, frontend
-prikazuje formu za stvaranje prvog administratora.
-
-**Pristup:** svi
-
-**Odgovor `200 OK`:**
-
-```json
-{ "potrebna": true }
-```
-
 ### POST /api/auth/inicijalizacija
 
-Stvara prvog administratora. Radi samo dok u bazi nema nijednog korisnika.
-Uloga se ne šalje, server uvijek postavlja `["administrator"]`.
+Stvara prvog administratora. Poziva je frontend stranica
+`/inicijaliziraj-app` nakon prvog pokretanja aplikacije.
+
+Radi samo dok u bazi nema nijednog korisnika. Čim postoji ijedan korisnik,
+ruta ništa ne mijenja i vraća `409`. Uloga se ne šalje, server uvijek
+postavlja `["administrator"]`.
 
 **Pristup:** svi
 
